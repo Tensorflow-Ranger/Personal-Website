@@ -6,6 +6,8 @@ tags: Career, Life
 draft: false
 ---
 
+These are my takeaways from Paul Graham's essay [How to Do What You Love](https://paulgraham.com/love.html). For the full argument, read it in his own words.
+
 When we say "do something you enjoy," we don't mean something you enjoy at this very moment. That's one of the biggest misconceptions. Find something that makes you happy over a longer period of time. Even Einstein would have wanted a coffee break here and there, or something mindless during his long working hours.
 
 ## Why it matters
