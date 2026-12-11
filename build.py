@@ -25,6 +25,7 @@ PAGE = """<!doctype html>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <script src="../script.js"></script>
+  <script data-goatcounter="https://rahuljk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header>
