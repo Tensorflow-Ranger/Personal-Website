@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Rahul Jaikrishna</title>
+  <meta name="description" content="Things I have built: web apps, Android, networking and NLP projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <script data-goatcounter="https://rahuljk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">Rahul Jaikrishna</a>
+      <nav>
+        <a href="index.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="writing.html">Writing</a>
+        <button id="theme" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap wide">
+    <h1>Projects</h1>
+    <p class="lede">Things I have built for myself, my family and the occasional stranger on the internet.</p>
+
+    <div class="cards">
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">🎓</span><span class="card-kind">Web app</span></div>
+      <h3>PhDScout</h3>
+      <div class="card-sub">A PhD advisor finder</div>
+      <p>Matches prospective PhD students with CS faculty on 260+ specific research topics instead of broad fields. Ranks 11,000+ professors across 650+ universities using OpenAlex publication data, reads their homepages to flag who is recruiting, and shows the sentence behind every tag.</p>
+      <div class="tags"><span>Python</span><span>Flask</span><span>OpenAlex</span><span>Postgres</span><span>Render</span></div>
+      <div class="card-links"><a href="https://phdscout.onrender.com/" target="_blank" rel="noopener">Live site ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">📞</span><span class="card-kind">Web app</span></div>
+      <h3>DidYou</h3>
+      <div class="card-sub">A reminder that calls until you are done</div>
+      <p>An accountability tool built for my family, because notifications are easy to swipe away and a phone call is not. It calls about a task and keeps calling back at expanding intervals, from 1 minute to 4 hours, until you say done. Create tasks by texting WhatsApp in plain language; supports recurring tasks, streaks, quiet hours and a daily call cap.</p>
+      <div class="tags"><span>Python</span><span>Flask</span><span>Twilio</span><span>APScheduler</span><span>WhatsApp</span></div>
+      <div class="card-links"><a href="https://github.com/Tensorflow-Ranger/DidYou-call-that-gets-things-done" target="_blank" rel="noopener">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">💾</span><span class="card-kind">Android app</span></div>
+      <h3>Home Storage</h3>
+      <div class="card-sub">A private file server on an old Fire tablet</div>
+      <p>Turns an old Amazon Fire tablet into a home file server. An Android app runs a bundled SFTPGo server as a foreground service, restarts at boot and stores files on the SD card, with a web file manager and photo grid. A stdlib-only Python gallery reads the images over FTP.</p>
+      <div class="tags"><span>Android</span><span>Java</span><span>SFTPGo</span><span>Python</span><span>FTP</span></div>
+      <div class="card-links"><a href="https://github.com/Tensorflow-Ranger/Home-Storage" target="_blank" rel="noopener">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">🦊</span><span class="card-kind">Networking</span></div>
+      <h3>dnsfox</h3>
+      <div class="card-sub">A self-hosted DNS resolver</div>
+      <p>A personal DNS resolver with a high-performance blocklist engine and ML-based filtering, running in production at a 0.11% false-positive rate.</p>
+      <div class="tags"><span>Python</span><span>DNS</span><span>AWS</span><span>DoH</span></div>
+      <div class="card-links"><a href="https://github.com/Tensorflow-Ranger/dnsfox" target="_blank" rel="noopener">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">🕵️</span><span class="card-kind">NLP</span></div>
+      <h3>Cyber Detective</h3>
+      <div class="card-sub">Detecting online hate speech</div>
+      <p>An NLP system built during the Intel AI4Y programme to detect and combat online hate speech, covering the full pipeline from text preprocessing to classification of harmful content.</p>
+      <div class="tags"><span>NLP</span><span>Python</span></div>
+      <div class="card-links"><span class="nolink">No public link</span></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true">🎤</span><span class="card-kind">Workshop</span></div>
+      <h3>Fine-tuning BERT</h3>
+      <div class="card-sub">Workshop material for ~300 attendees</div>
+      <p>Hands-on material for a workshop on transformers and fine-tuning, co-presented to around 300 attendees.</p>
+      <div class="tags"><span>Transformers</span><span>HuggingFace</span><span>LoRA</span></div>
+      <div class="card-links"><a href="https://github.com/Tensorflow-Ranger/Workshop-on-fine-tuning-BERT" target="_blank" rel="noopener">Code ↗</a></div>
+    </article>
+    </div>
+    <p class="more"><a href="https://github.com/Tensorflow-Ranger?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rahul Jaikrishna</span>
+      <span><a href="https://github.com/Tensorflow-Ranger">GitHub</a> · <a href="mailto:rahul.jaikrishna@gmail.com">Email</a></span>
+    </div>
+  </footer>
+</body>
+</html>

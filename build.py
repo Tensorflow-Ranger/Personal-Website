@@ -34,6 +34,7 @@ PAGE = """<!doctype html>
       <nav>
         <a href="../index.html">About</a>
         <a href="../work.html">Work</a>
+        <a href="../projects.html">Projects</a>
         <a href="../writing.html" aria-current="page">Writing</a>
         <button id="theme" type="button"></button>
       </nav>

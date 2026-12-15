@@ -150,7 +150,7 @@
     build(); onScroll(); frame();
 
     // ---------- Reveal on scroll ----------
-    var targets = [].slice.call(document.querySelectorAll("main .item, main .role, main h2.label, main .now"));
+    var targets = [].slice.call(document.querySelectorAll("main .item, main .role, main .card, main h2.label, main .now"));
     if (!("IntersectionObserver" in window) || reduce) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
