@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandits, Context, and Anime Recommendations — Rahul Jaikrishna</title>
+  <meta name="description" content="What bandits learn from rewards, how context changes the problem, and where my anime recommender fits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js"></script>
+  <script data-goatcounter="https://rahuljk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../index.html">Rahul Jaikrishna</a>
+      <nav>
+        <a href="../index.html">About</a>
+        <a href="../work.html">Work</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../writing.html" aria-current="page">Writing</a>
+        <button id="theme" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1>Bandits, Context, and Anime Recommendations</h1>
+      <span class="date">December 2026</span>
+
+      <p class="lede">A recommendation system has to make a choice with incomplete information. Bandits offer one way to think about that choice: try an option, observe the reward, and use what you learn to make better choices later.</p>
+
+      <h2>The multi-armed bandit</h2>
+
+      <p>Imagine four slot machines. Each pull gives a reward of either zero or one, and we want to find the machine with the highest expected reward.</p>
+
+      <p>| Machine | Rewards observed | Average reward | | --- | --- | ---: | | 1 | 1, 0, 1, 0 | 0.50 | | 2 | 0, 0, 0, 0 | 0.00 | | 3 | 0, 1, 0, 0 | 0.25 | | 4 | 0, 1, 1, 1 | 0.75 |</p>
+
+      <p>In these trials, machine 4 has the highest <strong>estimated</strong> average reward. We can represent the true expected reward for an action (a) as:</p>
+
+      <p>\[ Q(a) = \mathbb{E}[R \mid A=a] \]</p>
+
+      <p>The estimate from a small sample is uncertain, though. Four pulls do not prove machine 4 is truly best. A bandit algorithm has to balance <strong>exploitation</strong>—choosing the action that currently looks best—with <strong>exploration</strong>—trying other actions to learn more. Simply choosing the largest observed average every time can miss a better option.</p>
+
+      <p>This is called a <em>bandit</em> because each choice reveals a limited amount: we see the reward for the machine we pulled, but not what the other machines would have paid on that same pull.</p>
+
+      <h2>What context adds</h2>
+
+      <p>A contextual bandit gets information about the situation before choosing an action. It estimates the expected reward for an action given both the context (x) and the action (a):</p>
+
+      <p>\[ Q(x,a) = \mathbb{E}[R \mid X=x, A=a] \]</p>
+
+      <p>For example, suppose machines have colors and past observations suggest red machines tend to pay more. If color is useful and the algorithm learns that relationship, it can use the color as context when estimating the reward of a machine it has seen less often.</p>
+
+      <p>Context does not magically tell us how an unseen machine will behave. The system needs useful features and a model that can generalize from them. If color has no relationship to rewards, it should not help. And in many recommendation settings, the candidate items are already known; the challenge is choosing which one to show in a particular context, then learning from the response.</p>
+
+      <h2>Where my anime recommender fits</h2>
+
+      <p>In my anime recommender, I compare a candidate anime with anime the user has already rated. The basic idea is item-item collaborative filtering:</p>
+
+      <ol><li>For a rated anime and a candidate anime, find users who rated both.</li><li>Represent each anime with its ratings from those shared users.</li><li>Use cosine similarity between the rating vectors to estimate how similarly the pair is rated.</li><li>Give the candidate a score based on its similarity to the anime the user rated, weighted by that user's rating. Combine contributions across the user's rated anime.</li></ol>
+
+      <p>In rough form, a candidate's score can be thought of as a weighted sum:</p>
+
+      <p>\[ \text{score}(c) = \sum_{i \in I_u} \text{similarity}(i,c) \times \text{rating}(u,i) \]</p>
+
+      <p>Here, (I_u) is the set of anime rated by user (u), and (c) is a candidate anime. The exact implementation may also need to account for rating scales, negative or low ratings, and how much data supports each similarity.</p>
+
+      <p>This is a way to rank candidates from historical rating patterns. On its own, it is not a contextual bandit: it does not necessarily choose what to show, observe a new response, and update its future choices. To make it contextual and feedback-driven, the system would need to use information about the user or situation, select an anime to recommend, observe a reward such as a click or rating, and use that feedback to improve later selections.</p>
+
+      <p>So the connection is a useful one, but the terms describe different parts of the problem. Collaborative filtering estimates which anime may suit a user from patterns in ratings. A contextual bandit adds a decision loop that learns from the outcomes of recommendations.</p>
+
+      <a class="back" href="../writing.html">← All writing</a>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rahul Jaikrishna</span>
+      <span><a href="https://github.com/Tensorflow-Ranger">GitHub</a> · <a href="mailto:rahul.jaikrishna@gmail.com">Email</a></span>
+    </div>
+  </footer>
+</body>
+</html>
