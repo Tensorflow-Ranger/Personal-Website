@@ -67,6 +67,11 @@ article .date { font-family: var(--sans); font-size: .8rem; color: var(--muted);
 article h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
 article blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); font-style: italic; color: var(--muted); }
 article code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em; background: var(--line); padding: .1em .35em; border-radius: 3px; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+article table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .9rem; }
+article th, article td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+article th { font-weight: 500; border-bottom: 1px solid var(--fg); }
+.math-display { overflow-x: auto; margin: 1.5rem 0; text-align: center; }
 .back { font-family: var(--sans); font-size: .85rem; display: inline-block; margin-top: 3rem; }
 
 footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-family: var(--sans); font-size: .8rem; color: var(--muted); }

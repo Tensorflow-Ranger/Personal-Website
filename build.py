@@ -25,6 +25,8 @@ PAGE = """<!doctype html>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <script src="../script.js"></script>
+  <script>window.MathJax = {{ tex: {{ inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }}, options: {{ skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }} }};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script data-goatcounter="https://rahuljk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -71,13 +73,22 @@ def inline(text):
     def stash(m):
         codes.append(m.group(1)); return f"\0{len(codes)-1}\0"
     text = re.sub(r"`([^`]+)`", stash, text)
+    math = []
+    def stash_math(m):
+        math.append(m.group(0)); return f"\0M{len(math)-1}\0"
+    text = re.sub(r"\\\(.*?\\\)|\$(?!\$)[^$]+\$", stash_math, text)
     text = esc(text)
     text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", r'<img src="\2" alt="\1">', text)
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     text = re.sub(r"(?<![\w_])_(?!\s)(.+?)(?<!\s)_(?![\w_])", r"<em>\1</em>", text)
-    return re.sub(r"\0(\d+)\0", lambda m: f"<code>{esc(codes[int(m.group(1))])}</code>", text)
+    text = re.sub(r"\0(\d+)\0", lambda m: f"<code>{esc(codes[int(m.group(1))])}</code>", text)
+    return re.sub(r"\0M(\d+)\0", lambda m: math[int(m.group(1))], text)
+
+def split_table_row(line):
+    line = line.strip().strip("|")
+    return [cell.strip() for cell in line.split("|")]
 
 def markdown(md):
     """Returns list of HTML blocks. First plain paragraph gets class="lede"."""
@@ -86,6 +97,24 @@ def markdown(md):
         ln = lines[i]
         if not ln.strip():
             i += 1; continue
+        if ln.strip() == r"\[":
+            buf = []; i += 1
+            while i < len(lines) and lines[i].strip() != r"\]":
+                buf.append(lines[i]); i += 1
+            i += 1
+            blocks.append(f'<div class="math-display">\\[{esc(chr(10).join(buf))}\\]</div>'); continue
+        if "|" in ln and i + 1 < len(lines) and re.fullmatch(r"\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*", lines[i + 1]):
+            headers = split_table_row(ln)
+            alignments = ["right" if cell.endswith(":") else "left" for cell in split_table_row(lines[i + 1])]
+            i += 2
+            rows = []
+            while i < len(lines) and "|" in lines[i] and lines[i].strip():
+                rows.append(split_table_row(lines[i])); i += 1
+            def cells(items, tag):
+                return "".join(f'<{tag} style="text-align:{alignments[j] if j < len(alignments) else "left"}">{inline(cell)}</{tag}>' for j, cell in enumerate(items))
+            thead = f"<thead><tr>{cells(headers, 'th')}</tr></thead>"
+            tbody = "<tbody>" + "".join(f"<tr>{cells(row, 'td')}</tr>" for row in rows) + "</tbody>"
+            blocks.append(f'<div class="table-wrap"><table>{thead}{tbody}</table></div>'); continue
         if ln.startswith("```"):
             buf = []; i += 1
             while i < len(lines) and not lines[i].startswith("```"):

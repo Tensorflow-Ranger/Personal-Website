@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <script src="../script.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\(', '\)']], displayMath: [['\[', '\]']] }, options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script data-goatcounter="https://rahuljk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -37,11 +39,11 @@
 
       <p>Imagine four slot machines. Each pull gives a reward of either zero or one, and we want to find the machine with the highest expected reward.</p>
 
-      <p>| Machine | Rewards observed | Average reward | | --- | --- | ---: | | 1 | 1, 0, 1, 0 | 0.50 | | 2 | 0, 0, 0, 0 | 0.00 | | 3 | 0, 1, 0, 0 | 0.25 | | 4 | 0, 1, 1, 1 | 0.75 |</p>
+      <div class="table-wrap"><table><thead><tr><th style="text-align:left">Machine</th><th style="text-align:left">Rewards observed</th><th style="text-align:right">Average reward</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">1, 0, 1, 0</td><td style="text-align:right">0.50</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">0, 0, 0, 0</td><td style="text-align:right">0.00</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">0, 1, 0, 0</td><td style="text-align:right">0.25</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">0, 1, 1, 1</td><td style="text-align:right">0.75</td></tr></tbody></table></div>
 
       <p>In these trials, machine 4 has the highest <strong>estimated</strong> average reward. We can represent the true expected reward for an action (a) as:</p>
 
-      <p>\[ Q(a) = \mathbb{E}[R \mid A=a] \]</p>
+      <div class="math-display">\[Q(a) = \mathbb{E}[R \mid A=a]\]</div>
 
       <p>The estimate from a small sample is uncertain, though. Four pulls do not prove machine 4 is truly best. A bandit algorithm has to balance <strong>exploitation</strong>—choosing the action that currently looks best—with <strong>exploration</strong>—trying other actions to learn more. Simply choosing the largest observed average every time can miss a better option.</p>
 
@@ -51,7 +53,7 @@
 
       <p>A contextual bandit gets information about the situation before choosing an action. It estimates the expected reward for an action given both the context (x) and the action (a):</p>
 
-      <p>\[ Q(x,a) = \mathbb{E}[R \mid X=x, A=a] \]</p>
+      <div class="math-display">\[Q(x,a) = \mathbb{E}[R \mid X=x, A=a]\]</div>
 
       <p>For example, suppose machines have colors and past observations suggest red machines tend to pay more. If color is useful and the algorithm learns that relationship, it can use the color as context when estimating the reward of a machine it has seen less often.</p>
 
@@ -65,7 +67,7 @@
 
       <p>In rough form, a candidate's score can be thought of as a weighted sum:</p>
 
-      <p>\[ \text{score}(c) = \sum_{i \in I_u} \text{similarity}(i,c) \times \text{rating}(u,i) \]</p>
+      <div class="math-display">\[\text{score}(c) = \sum_{i \in I_u} \text{similarity}(i,c) \times \text{rating}(u,i)\]</div>
 
       <p>Here, (I_u) is the set of anime rated by user (u), and (c) is a candidate anime. The exact implementation may also need to account for rating scales, negative or low ratings, and how much data supports each similarity.</p>
 
